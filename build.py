@@ -107,6 +107,7 @@ def main() -> None:
   <p class="subtitle">Click any French word to reveal its Japanese translation.
   Translations stay visible and are remembered the next time you open the page.</p>
   <div class="controls">
+    <button id="theme-btn" type="button">Dark mode</button>
     <button id="reset-btn" type="button">Reset all translations</button>
     <span class="stats">{translated_words:,} / {total_words:,} word occurrences in dictionary</span>
   </div>

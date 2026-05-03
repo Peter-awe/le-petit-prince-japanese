@@ -7,6 +7,45 @@
   --highlight: rgba(26, 107, 142, 0.12);
   --muted: #888;
   --border: #ddd;
+  --subtitle: #666;
+  --button-fg: #555;
+  --button-border: #aaa;
+  --button-hover-bg: #eee;
+  --button-hover-fg: #222;
+}
+
+:root[data-theme="dark"] {
+  --bg: #15171a;
+  --fg: #e6e2d8;
+  --accent: #ff7d66;
+  --rt-color: #6cc5e3;
+  --hover: rgba(255, 255, 255, 0.06);
+  --highlight: rgba(108, 197, 227, 0.18);
+  --muted: #888;
+  --border: #2c2e33;
+  --subtitle: #9a9590;
+  --button-fg: #b0aca4;
+  --button-border: #555;
+  --button-hover-bg: #2a2c30;
+  --button-hover-fg: #e6e2d8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171a;
+    --fg: #e6e2d8;
+    --accent: #ff7d66;
+    --rt-color: #6cc5e3;
+    --hover: rgba(255, 255, 255, 0.06);
+    --highlight: rgba(108, 197, 227, 0.18);
+    --muted: #888;
+    --border: #2c2e33;
+    --subtitle: #9a9590;
+    --button-fg: #b0aca4;
+    --button-border: #555;
+    --button-hover-bg: #2a2c30;
+    --button-hover-fg: #e6e2d8;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -25,6 +64,7 @@ body {
   max-width: 720px;
   margin: 0 auto;
   padding: 2rem 1.5rem 5rem;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 header {
@@ -42,7 +82,7 @@ h1 {
 }
 
 .subtitle {
-  color: #666;
+  color: var(--subtitle);
   font-size: 0.95rem;
   margin: 0 0 1rem;
 }
@@ -50,29 +90,31 @@ h1 {
 .controls {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.75rem;
   flex-wrap: wrap;
 }
 
-#reset-btn {
+.controls button {
   background: transparent;
-  border: 1px solid #aaa;
-  color: #555;
+  border: 1px solid var(--button-border);
+  color: var(--button-fg);
   padding: 0.4rem 0.85rem;
   font-size: 0.85rem;
   cursor: pointer;
   border-radius: 3px;
   font-family: inherit;
+  transition: background-color 0.15s, color 0.15s;
 }
 
-#reset-btn:hover {
-  background: #eee;
-  color: #222;
+.controls button:hover {
+  background: var(--button-hover-bg);
+  color: var(--button-hover-fg);
 }
 
 .stats {
   font-size: 0.8rem;
   color: var(--muted);
+  margin-left: auto;
 }
 
 h2 {
@@ -127,4 +169,5 @@ ruby.word.translated > rt {
     line-height: 2.2;
   }
   h1 { font-size: 2rem; }
+  .stats { margin-left: 0; }
 }

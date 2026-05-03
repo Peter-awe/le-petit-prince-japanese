@@ -1,6 +1,42 @@
 (() => {
   const STORAGE_KEY = 'lpp-translated-v1';
+  const THEME_KEY = 'lpp-theme';
 
+  // ---------- Theme (light / dark) ----------
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('theme-btn');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function effectiveTheme() {
+    return root.dataset.theme || (prefersDark.matches ? 'dark' : 'light');
+  }
+
+  function refreshThemeBtn() {
+    if (themeBtn) {
+      themeBtn.textContent = effectiveTheme() === 'dark' ? 'Light mode' : 'Dark mode';
+    }
+  }
+
+  const storedTheme = localStorage.getItem(THEME_KEY);
+  if (storedTheme === 'light' || storedTheme === 'dark') {
+    root.dataset.theme = storedTheme;
+  }
+  refreshThemeBtn();
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      localStorage.setItem(THEME_KEY, next);
+      refreshThemeBtn();
+    });
+  }
+
+  prefersDark.addEventListener('change', () => {
+    if (!root.dataset.theme) refreshThemeBtn();
+  });
+
+  // ---------- Translation reveal state ----------
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -19,12 +55,10 @@
   const state = loadState();
   const words = document.querySelectorAll('ruby.word');
 
-  // Restore visible translations from previous session.
   words.forEach(r => {
     if (state.has(r.dataset.id)) r.classList.add('translated');
   });
 
-  // Click toggles a single word; state persists across sessions.
   words.forEach(r => {
     r.addEventListener('click', () => {
       const id = r.dataset.id;
@@ -39,7 +73,6 @@
     });
   });
 
-  // Reset clears every translation in localStorage and the DOM.
   const resetBtn = document.getElementById('reset-btn');
   if (resetBtn) {
     resetBtn.addEventListener('click', () => {
